@@ -144,6 +144,35 @@ nav{align-items:center}#bm{background:none;border:0;color:#fff;font:600 1rem Bar
 @media(max-width:700px){header{position:relative}}
 .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px}.foto span{z-index:1}
+.carrusel{position:relative}
+.pista{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+.pista figure{flex:0 0 100%;scroll-snap-align:start;position:relative;height:clamp(240px,45vw,460px);background:#17505a;border-radius:16px;overflow:hidden}
+.pista img{width:100%;height:100%;object-fit:cover}
+.pista figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 18px;background:linear-gradient(transparent,#000c);color:#fff;font:800 1.8rem 'Barlow Condensed',sans-serif}
+.chicas article{flex:0 0 230px;scroll-snap-align:start;background:var(--card);border-radius:14px;padding:18px;text-align:center}
+.chicas i{font-style:normal;font-size:3rem}.chicas b{display:block;min-height:3.2em}.chicas .btn{margin-top:10px}
+.ant,.sig{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:var(--sun);color:#10262b;font-size:1.6rem;cursor:pointer;z-index:2}.ant{left:8px}.sig{right:8px}
+.clip{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000}
+.escena{display:flex;gap:16px;justify-content:center;align-items:center;height:100%;padding:20px 60px 80px}.escena svg{width:45%;max-height:100%;background:#fff;border-radius:14px}
+.foto{background:#fff;height:170px;overflow:hidden}.foto svg{width:100%;height:100%}
+.chicas svg{width:100%;background:#fff;border-radius:8px;margin-bottom:8px}
+#cajon li i{padding:0;background:#fff;width:60px}#cajon li i svg{width:60px}
+.prod{border:1px solid #8884;padding:14px}.prod h3{font-size:1.3rem}
+@media(min-width:850px){#productos .w{width:min(1240px,100% - 40px);display:grid;grid-template-columns:200px 1fr;column-gap:24px;align-items:start}#productos .w>*{grid-column:1/-1}#productos #filtros{grid-column:1;flex-direction:column;background:var(--card);padding:16px;border-radius:12px}#productos #grid{grid-column:2;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+dialog#ficha{width:min(1000px,100% - 24px);max-height:92vh;margin:auto;border:0;border-radius:14px;padding:24px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:12px}
+.det .grande{background:#fff;border:1px solid #8884;border-radius:10px;aspect-ratio:4/3;overflow:hidden;position:relative}.grande svg,.grande img{width:100%;height:100%;object-fit:cover}.grande img{position:absolute;inset:0}
+.det h2{font-size:2rem;margin-bottom:6px}.det .precio{font:800 2.6rem 'Barlow Condensed',sans-serif;margin:10px 0}
+.cant{display:flex;gap:10px;align-items:center}.cant input{width:80px;margin:0;text-align:center}.cant .btn{flex:1}
+.caja{border:1px solid #8886;border-radius:10px;padding:14px;margin-top:16px}
+dialog table{width:100%;border-collapse:collapse;margin-top:20px}dialog td{padding:9px;border-bottom:1px solid #8884}
+.cerrar{float:right;background:none;border:0;color:var(--ink);font-size:1.4rem;cursor:pointer}
+.prod{cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));translate:-50% 0;opacity:0;visibility:hidden;background:#10262b;color:#fff;padding:12px 22px;border-radius:30px;z-index:40;transition:.3s}#toast.on{opacity:1;visibility:visible}
+.filtro2{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-bottom:10px}.filtro2 input[type=range]{width:200px;margin:0 0 0 10px;vertical-align:middle}.filtro2 input[type=checkbox]{width:auto;margin:0 6px 0 0}
+.prod{position:relative}.prod button.fav{position:absolute;top:22px;right:22px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#c0392b;font-size:1.3rem;box-shadow:0 2px 8px #0003}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.rel h3{grid-column:1/-1}.rel button{background:none;border:1px solid #8886;border-radius:10px;padding:8px;color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}.rel svg{width:100%;background:#fff;border-radius:6px}
 </style>
 </head>
 <body>
@@ -158,7 +187,7 @@ nav{align-items:center}#bm{background:none;border:0;color:#fff;font:600 1rem Bar
 <div class="ventajas"><span>📦 Pedidos para obra y mina</span><span>🤝 Asesoría técnica</span><span>🧾 Cotización para empresas</span></div>
 <div class="hero">
 <canvas id="obra" aria-hidden="true"></canvas>
-<video class="vid" src="video/portada.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.remove()"></video>
+
 <div class="w">
 <h1>Materiales que sostienen la mina y la obra</h1>
 <p>Suministro para minería, construcción e industria. Elige tus productos y pide tu cotización.</p>
@@ -190,9 +219,18 @@ nav{align-items:center}#bm{background:none;border:0;color:#fff;font:600 1rem Bar
 <p style="text-align:center;margin-top:32px"><a class="btn" style="background:#10262b;color:#fff" href="#cotizar">Cotizar mi proyecto ahora</a></p>
 </div></section>
 
+<section><div class="w">
+<div class="carrusel"><div class="pista" id="fotos"></div><button class="ant" data-c="fotos" data-d="-1" aria-label="Anterior">‹</button><button class="sig" data-c="fotos" data-d="1" aria-label="Siguiente">›</button></div>
+<h2 style="margin-top:56px">Destacados de la semana</h2>
+<div class="carrusel"><div class="pista chicas" id="dest"></div><button class="ant" data-c="dest" data-d="-1" aria-label="Anterior">‹</button><button class="sig" data-c="dest" data-d="1" aria-label="Siguiente">›</button></div>
+
+<p class="nota">Fotos referenciales de Pixabay. Los demás productos usan ilustraciones.</p>
+</div></section>
+
 <section id="productos"><div class="w">
 <h2>Tienda en línea</h2>
 <div class="barra"><input id="buscar" type="search" placeholder="Buscar producto" aria-label="Buscar producto" oninput="pintar()"><select id="orden" aria-label="Ordenar" onchange="pintar()"><option value="">Destacados</option><option value="1">Menor precio</option><option value="-1">Mayor precio</option></select></div>
+<div class="filtro2"><label>Precio hasta <b id="vtope"></b><input type="range" id="tope" min="10" max="420" value="420" oninput="pintar()"></label><label><input type="checkbox" id="solofav" onchange="pintar()"> Solo mis favoritos</label><span id="cuenta" role="status"></span></div>
 <p class="nota">Precios de demostración, no son precios de venta.</p>
 <div class="filtros" id="filtros"></div>
 <div class="grid" id="grid"></div>
@@ -290,9 +328,11 @@ nav{align-items:center}#bm{background:none;border:0;color:#fff;font:600 1rem Bar
 <aside id="cajon" role="dialog" aria-label="Carrito de compras" inert>
 <div class="cab"><b>Mi carrito (<span id="cuantos">0</span>)</b><button id="cerrar" aria-label="Cerrar carrito">✕</button></div>
 <ul id="lista"></ul>
-<div class="pie"><p>IGV incluido (18%): <span id="igv">S/ 0.00</span></p><p class="suma">Total: <b id="tot">S/ 0.00</b></p><button class="btn" id="seguir">Continuar con el pedido</button><button id="volver">Seguir comprando</button></div>
+<div class="pie"><label>Tipo de entrega<select id="entrega"><option>Despacho a obra</option><option>Despacho a unidad minera</option><option>Recojo por coordinar</option></select></label><p>IGV incluido (18%): <span id="igv">S/ 0.00</span></p><p class="suma">Total: <b id="tot">S/ 0.00</b></p><button class="btn" id="seguir">Continuar con el pedido</button><button id="volver">Seguir comprando</button></div>
 </aside>
 
+<dialog id="ficha" aria-label="Detalle del producto"></dialog>
+<div id="toast" role="status"></div>
 <footer>Contech Group S.A.C. · Materiales para minería, construcción e industria</footer>
 
 <script>
@@ -309,26 +349,46 @@ const P=[
 ['Geomembranas y geotextiles','Minería','Impermeabilización de pozas y refuerzo de suelos.'],
 ['Alambres y clavos','Construcción','Lo necesario para encofrado y armado.'],
 ['Herramientas manuales','Construcción','Palas, picos, combas, barretas y carretillas.']];
-const $=id=>document.getElementById(id),sel=new Map();
+const $=id=>document.getElementById(id),sel=new Map(),fav=new Set();
 let cat='Todos';
+function art(n){
+const r=(x,y,w,h,f,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${a}/>`,c=(x,y,R,f,a='')=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${f}" ${a}/>`,p=(d,s,w=6,f='none')=>`<path d="${d}" stroke="${s}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round"/>`,rep=(k,f)=>Array.from({length:k},(_,i)=>f(i)).join('');
+const D={
+'Pernos de anclaje':()=>rep(3,i=>p(`M${45+i*40} 125L${85+i*40} 30`,'#8d999e',10)+r(48+i*40,100,26,9,'#4f5b60')+c(78+i*40,46,11,'#66737a')),
+'Mallas electrosoldadas':()=>rep(8,i=>p(`M${30+i*20} 20V130`,'#6f7c82',3))+rep(6,i=>p(`M30 ${22+i*21}H170`,'#98a4a9',3)),
+'Barras y aceros de perforación':()=>rep(3,i=>p(`M30 ${55+i*30}L160 ${25+i*30}`,'#7c878c',11)+c(164,24+i*30,10,'#c9821f')),
+'Fierro corrugado':()=>rep(6,i=>p(`M25 ${40+i*17}L175 ${20+i*17}`,'#8a4a32',9)+p(`M25 ${40+i*17}L175 ${20+i*17}`,'#b8735a',9).replace('fill="none"','fill="none" stroke-dasharray="2 12"')),
+'Cemento y aditivos':()=>p('M55 20H145L155 135H45Z','#8b8f8c',3,'#c9ccc6')+r(52,60,96,34,'#c0392b')+`<text x="100" y="83" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">CEMENTO</text>`,
+'Equipos de protección':()=>p('M45 100C45 20 155 20 155 100Z','#d99a00',3,'#ffc21a')+r(30,98,140,14,'#e8a500','rx="6"')+r(92,36,16,62,'#ffd966'),
+'Señalización de obra':()=>p('M100 18L135 122H65Z','#e8590c',6,'#f76707')+r(80,64,40,14,'#fff')+r(72,92,56,12,'#fff')+r(45,122,110,12,'#333'),
+'Tuberías y conexiones':()=>rep(3,i=>r(30,32+i*34,130,26,'#e9772e','rx="4"')+`<ellipse cx="160" cy="${45+i*34}" rx="9" ry="13" fill="#7a3510"/>`+r(48,29+i*34,16,32,'#c25a18')),
+'Pernos helicoidales':()=>rep(2,i=>p(`M40 ${55+i*45}H165`,'#7f8a90',12)+rep(9,k=>p(`M${50+k*12} ${47+i*45}l8 16`,'#4e585d',3))+r(140,42+i*45,14,26,'#3f494e')),
+'Geomembranas y geotextiles':()=>r(45,35,115,85,'#22282b','rx="6"')+`<ellipse cx="48" cy="77" rx="22" ry="43" fill="#3b454a"/>`+c(48,77,9,'#c9ccc6'),
+'Alambres y clavos':()=>rep(4,i=>c(75,75,48-i*7,'none','stroke="#8d999e" stroke-width="4"'))+rep(3,i=>p(`M${140+i*14} 40v75M${133+i*14} 40h14`,'#66737a',4)),
+'Herramientas manuales':()=>p('M55 130L125 40','#a86b32',11)+p('M90 22Q135 15 165 65','#515c61',13)+p('M145 130L75 45','#a86b32',11)+p('M55 40L85 20L98 45L72 62Z','#515c61',3,'#7f8a90')};
+return `<svg viewBox="0 0 200 150" role="img" aria-label="${n}"><ellipse cx="100" cy="138" rx="75" ry="7" fill="#0001"/>${D[n]()}</svg>`}
+function foto(n){return{'Fierro corrugado':'https://cdn.pixabay.com/photo/2014/10/05/08/11/iron-rods-474792_1280.jpg','Equipos de protección':'https://cdn.pixabay.com/photo/2022/05/11/10/47/safety-7189100_1280.jpg'}[n]}
+let tt;function aviso(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2000)}
 function boton(t,fn){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;return b}
 function pintar(){
 $('filtros').replaceChildren(...['Todos','Minería','Construcción','Seguridad'].map(c=>{const b=boton(c,()=>{cat=c;pintar();const g=$('grid');g.classList.remove('anim');void g.offsetWidth;g.classList.add('anim')});b.setAttribute('aria-pressed',c===cat);return b}));
 const PR={'Pernos de anclaje':[28,'unidad','🔩'],'Mallas electrosoldadas':[95,'plancha','🕸️'],'Barras y aceros de perforación':[420,'unidad','⛏️'],'Fierro corrugado':[42,'varilla','🏗️'],'Cemento y aditivos':[31,'bolsa','🧱'],'Equipos de protección':[120,'kit','⛑️'],'Señalización de obra':[35,'unidad','🚧'],'Tuberías y conexiones':[58,'tubo','🚰'],'Pernos helicoidales':[36,'unidad','🔩'],'Geomembranas y geotextiles':[18,'m²','🛡️'],'Alambres y clavos':[7,'kg','📎'],'Herramientas manuales':[65,'unidad','🛠️']};
 const S=v=>'S/ '+v.toFixed(2),pon=(n,q)=>{q>0?sel.set(n,Math.min(q,999)):sel.delete(n);pintar()};
 const q=$('buscar').value.toLowerCase(),orden=$('orden').value;
-const L=P.filter(p=>(cat==='Todos'||p[1]===cat)&&(p[0]+p[2]).toLowerCase().includes(q));
+const tope=+$('tope').value;$('vtope').textContent=S(tope);
+const L=P.filter(p=>(cat==='Todos'||p[1]===cat)&&(p[0]+p[2]).toLowerCase().includes(q)&&PR[p[0]][0]<=tope&&(!$('solofav').checked||fav.has(p[0])));
+$('cuenta').textContent=L.length+(L.length===1?' producto':' productos');
 if(orden)L.sort((a,b)=>(PR[a[0]][0]-PR[b[0]][0])*orden);
-$('grid').replaceChildren(...L.map(([n,c,d])=>{const[v,u,ic]=PR[n],a=document.createElement('article');a.className='prod';a.innerHTML=`<div class="foto">${ic}<img src="img/producto-${P.findIndex(x=>x[0]===n)+1}.jpg" alt="${n}" onerror="this.remove()"><span>${c}</span></div><h3>${n}</h3><p>${d}</p><strong>${S(v)} <small>/ ${u}</small></strong>`;const b=boton(sel.has(n)?`En el carrito (${sel.get(n)}) · +1`:'Añadir al carrito',()=>{pon(n,(sel.get(n)||0)+1);carro(true)});b.className='btn';a.append(b);return a}));
+$('grid').replaceChildren(...L.map(([n,c,d])=>{const[v,u,ic]=PR[n],a=document.createElement('article');a.className='prod';a.innerHTML=`<div class="foto">${art(n)}<img src="${foto(n)||'img/producto-'+(P.findIndex(x=>x[0]===n)+1)+'.jpg'}" alt="${n}" onerror="this.remove()"><span>${c}</span></div><h3>${n}</h3><p>${d}</p><strong>${S(v)} <small>/ ${u}</small></strong>`;const b=boton(sel.has(n)?`En el carrito (${sel.get(n)}) · +1`:'Añadir al carrito',()=>{pon(n,(sel.get(n)||0)+1);carro(true)});b.className='btn';const h=boton(fav.has(n)?'♥':'♡',()=>{fav.has(n)?fav.delete(n):fav.add(n);aviso(fav.has(n)?'Guardado en favoritos':'Quitado de favoritos');pintar()});h.className='fav';h.ariaLabel='Favorito: '+n;h.setAttribute('aria-pressed',fav.has(n));b.addEventListener('click',()=>aviso(n+' añadido'));a.append(h,b);return a}));
 if(!L.length)$('grid').textContent='No encontramos ese producto. Prueba con otra palabra.';
 let total=0,cant=0;
-$('lista').replaceChildren(...[...sel].map(([n,k])=>{const[v,u,ic]=PR[n];total+=v*k;cant+=k;const li=document.createElement('li');li.innerHTML=`<i>${ic}</i><div><b>${n}</b><small>${S(v)} / ${u}</small><div class="paso"></div></div><strong>${S(v*k)}</strong>`;const m=boton('−',()=>pon(n,k-1)),M=boton('+',()=>pon(n,k+1)),x=boton('Eliminar',()=>pon(n,0)),num=document.createElement('span');m.ariaLabel='Restar '+n;M.ariaLabel='Sumar '+n;num.textContent=k;x.className='quitar';li.querySelector('.paso').append(m,num,M,x);return li}));
+$('lista').replaceChildren(...[...sel].map(([n,k])=>{const[v,u,ic]=PR[n];total+=v*k;cant+=k;const li=document.createElement('li');li.innerHTML=`<i>${art(n)}</i><div><b>${n}</b><small>${S(v)} / ${u}</small><div class="paso"></div></div><strong>${S(v*k)}</strong>`;const m=boton('−',()=>pon(n,k-1)),M=boton('+',()=>pon(n,k+1)),x=boton('Eliminar',()=>pon(n,0)),num=document.createElement('span');m.ariaLabel='Restar '+n;M.ariaLabel='Sumar '+n;num.textContent=k;x.className='quitar';li.querySelector('.paso').append(m,num,M,x);return li}));
 if(!sel.size)$('lista').innerHTML='<li>Tu carrito está vacío. Añade productos desde la tienda.</li>';
 $('n').textContent=cant;$('tot').textContent=S(total);
 if($('igv')){$('igv').textContent=S(total-total/1.18);$('cuantos').textContent=cant;$('seguir').disabled=!cant}
 }
 $('form').onsubmit=e=>{e.preventDefault();
-const t=`Hola, soy ${$('nombre').value} ${$('empresa').value}. Quiero cotizar: ${[...sel].map(([n,k])=>k+' x '+n).join(', ')||'(por definir)'}. ${$('msg').value}`;
+const t=`Hola, soy ${$('nombre').value} ${$('empresa').value}. Quiero cotizar: ${[...sel].map(([n,k])=>k+' x '+n).join(', ')||'(por definir)'}. ${$('msg').value} Entrega: ${$('entrega').value}.`;
 const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.textContent='Enviar por WhatsApp';a.href='https://wa.me/?text='+encodeURIComponent(t);
 $('aviso').replaceChildren(a);};
 pintar();
@@ -423,6 +483,22 @@ const BN=[['Todo para tu obra','Acero, cemento y herramientas en un solo pedido.
 let ib=0;const banner=()=>{const[t,d,c,k]=BN[ib++%3];$('banner').style.background=c;$('banner').innerHTML=`<h2>${t}</h2><p>${d}</p>`;const b=boton('Comprar ahora',()=>ir(k));b.className='btn';$('banner').append(b)};
 banner();if(!quieto)setInterval(()=>{if(!$('banner').matches(':hover,:focus-within'))banner()},4500);
 $('agenda').onsubmit=e=>{e.preventDefault();$('msg').value='Solicito: '+$('serv').value+'. Fecha preferida: '+$('fecha').value+'.';$('cotizar').scrollIntoView();$('nombre').focus({preventScroll:true})};
+const mover=(id,d)=>{const p=$(id),paso=id==='fotos'?p.clientWidth+16:246,max=p.scrollWidth-p.clientWidth;let x=p.scrollLeft+d*paso;if(d>0&&p.scrollLeft>=max-5)x=0;if(d<0&&p.scrollLeft<=5)x=max;p.scrollTo({left:x})};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>mover(b.dataset.c,+b.dataset.d));
+$('fotos').innerHTML=[['Acero y cemento para tu obra','#b85c2e',['Fierro corrugado','Cemento y aditivos']],['Sostenimiento para minería','#17505a',['Pernos de anclaje','Mallas electrosoldadas']],['Protege a tu equipo','#4a3b2f',['Equipos de protección','Señalización de obra']]].map(([t,col,l])=>`<figure style="background:${col}"><div class="escena">${l.map(art).join('')}</div><figcaption>${t}</figcaption></figure>`).join('');
+$('dest').append(...['Fierro corrugado','Cemento y aditivos','Pernos de anclaje','Equipos de protección','Herramientas manuales','Mallas electrosoldadas','Tuberías y conexiones'].map((n,k)=>{const nombres=['🏗️','🧱','🔩','⛑️','🛠️','🕸️','🚰'],a=document.createElement('article');a.innerHTML=`${art(n)}<b>${n}</b>`;const b=boton('Añadir',()=>{sel.set(n,(sel.get(n)||0)+1);pintar();carro(true)});b.className='btn';a.append(b);return a}));
+if(!quieto)setInterval(()=>{if(!$('fotos').parentElement.matches(':hover,:focus-within'))mover('fotos',1)},4000);
+function ficha(card){const n=card.querySelector('h3').textContent,f=foto(n),cat2=card.querySelector('.foto span').textContent,d=$('ficha');
+d.innerHTML=`<button class="cerrar" aria-label="Cerrar">✕</button><small>Inicio › ${cat2} › ${n}</small><div class="det"><div class="grande">${art(n)}${f?`<img src="${f}" alt="${n}" onerror="this.remove()">`:''}</div><div><h2>${n}</h2><p>${card.querySelector('p').textContent}</p><div class="precio">${card.querySelector('strong').innerHTML}</div><p>Precio de demostración, incluye IGV.</p><div class="cant"><input id="qf" type="number" min="1" max="999" value="1" aria-label="Cantidad"><button class="btn">Agregar al carrito</button></div><div class="caja">🚚 <b>Despacho:</b> a coordinar según destino<br>🏬 <b>Recojo:</b> previa confirmación de stock<br>🤝 <b>Asesoría:</b> consulta antes de comprar</div></div></div><table><tr><td>Categoría</td><td>${cat2}</td></tr><tr><td>Medidas y norma</td><td>Consultar ficha técnica</td></tr><tr><td>Disponibilidad</td><td>Por confirmar</td></tr></table>`;
+d.querySelector('.cerrar').onclick=()=>d.close();
+d.querySelector('.cant .btn').onclick=()=>{const k=Math.max(1,parseInt($('qf').value)||1);sel.set(n,Math.min(999,(sel.get(n)||0)+k));pintar();d.close();carro(true)};
+const rel=document.createElement('div');rel.className='rel';rel.innerHTML='<h3>También te puede interesar</h3>';
+P.filter(p=>p[0]!==n).sort((x,y)=>(y[1]===cat2)-(x[1]===cat2)).slice(0,3).forEach(p=>{const b=boton('',()=>{d.close();cat='Todos';$('buscar').value='';$('tope').value=420;$('solofav').checked=false;pintar();ficha([...$('grid').children].find(c=>c.querySelector('h3').textContent===p[0]))});b.innerHTML=art(p[0])+p[0];rel.append(b)});d.append(rel);
+d.showModal()}
+$('grid').onclick=e=>{const c=e.target.closest('.prod');if(c&&!e.target.closest('button'))ficha(c)};
+$('grid').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='H3')ficha(e.target.closest('.prod'))};
+const abrirH=()=>$('grid').querySelectorAll('h3').forEach(h=>h.tabIndex=0);abrirH();new MutationObserver(abrirH).observe($('grid'),{childList:true});
+[...$('fotos').querySelectorAll('figure')].forEach((fig,k)=>{const im=new Image();im.alt='';im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';im.onload=()=>fig.querySelector('figcaption').before(im);im.src=['https://cdn.pixabay.com/photo/2014/10/05/08/11/iron-rods-474792_1280.jpg','https://cdn.pixabay.com/photo/2016/04/28/15/50/construction-site-1359136_1280.jpg','https://cdn.pixabay.com/photo/2022/05/11/10/47/safety-7189100_1280.jpg'][k]});
 const bucle=ms=>{if(visible)cuadro(ms);requestAnimationFrame(bucle)};
 medir();addEventListener('resize',()=>{medir();if(quieto)cuadro(20000)});
 new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(cv);
