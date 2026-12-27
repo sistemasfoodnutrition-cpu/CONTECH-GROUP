@@ -105,17 +105,60 @@ button.flota{border:0;cursor:pointer}
 .msgs p.yo{align-self:flex-end;background:#c8f5b8;color:#10262b}
 .ops{display:flex;flex-wrap:wrap;gap:6px;padding:10px;max-height:150px;overflow-y:auto}
 .ops button,.ops a{border:1px solid var(--ink);background:none;color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:.88rem;cursor:pointer;text-decoration:none}
+.ventajas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 36px;padding:8px 16px;background:var(--sun);color:#10262b;font-weight:600;font-size:.92rem}
+.carro{background:var(--sun);color:#10262b!important;padding:4px 16px;border-radius:30px;font-weight:600}
+.barra{display:flex;gap:12px;flex-wrap:wrap}.barra input{flex:1;min-width:200px}
+select{padding:12px;margin-bottom:12px;border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.nota{color:var(--mute);font-size:.9rem;margin-bottom:16px}
+.prod{border-top:0;box-shadow:0 2px 14px #0001}
+.foto{height:150px;border-radius:10px;background:linear-gradient(135deg,#17505a,#0f2f36);display:grid;place-items:center;font-size:4rem;position:relative}
+.foto span{position:absolute;top:8px;left:8px;background:var(--sun);color:#10262b;font:600 .75rem Barlow,sans-serif;padding:2px 10px;border-radius:20px}
+.prod strong{font:800 1.8rem 'Barlow Condensed',sans-serif}.prod small{font-size:1rem;color:var(--mute)}
+.prod button.btn{align-self:stretch;background:var(--sun);color:#10262b;border:0}
+#lista li{gap:12px}#lista span{white-space:nowrap}#lista span button{border:1px solid var(--mute);color:var(--ink);width:28px;border-radius:6px}
+.suma{font-size:1.4rem;margin-top:14px}
+#velo{position:fixed;inset:0;background:#0008;z-index:30}#velo[hidden]{display:none}
+#cajon{position:fixed;top:0;bottom:0;right:0;z-index:31;width:min(430px,100%);background:var(--card);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+#cajon.abierto{transform:none;box-shadow:-20px 0 50px #0006}
+#cajon .cab{background:#0f2f36;font-size:1.15rem}
+#cajon #lista{flex:1;overflow-y:auto;padding:0 16px}
+#cajon li{display:flex;gap:12px;align-items:flex-start;padding:16px 0}
+#cajon li i{font-style:normal;font-size:2rem;background:#8882;border-radius:8px;padding:4px 10px}
+#cajon li div{flex:1}#cajon li b{display:block;line-height:1.3}#cajon li small{color:var(--mute)}
+#cajon .paso{display:flex;align-items:center;gap:10px;margin-top:8px}
+#cajon .paso button{border:1px solid #8888;background:none;color:var(--ink);width:32px;height:32px;border-radius:6px;cursor:pointer}
+#cajon .paso .quitar{width:auto;border:0;color:var(--rust);margin-left:6px}
+.pie{padding:16px;border-top:1px solid #8886;display:grid;gap:8px}.pie .suma{display:flex;justify-content:space-between;margin:0}
+#seguir:disabled{opacity:.5;cursor:default}#volver{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;font:inherit}
+header .busca{flex:1;min-width:220px;display:flex;background:#fff;border-radius:8px;overflow:hidden}
+.busca input{margin:0;border:0;background:#fff;color:#10262b;padding:10px 14px}.busca button{border:0;background:var(--sun);padding:0 16px;cursor:pointer}
+nav{align-items:center}#bm{background:none;border:0;color:#fff;font:600 1rem Barlow,sans-serif;cursor:pointer}
+#menu{width:100%;display:flex;flex-wrap:wrap;gap:8px}#menu[hidden]{display:none}#menu button{background:#fff;color:#10262b;border:0;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer}
+.hero{min-height:75vh}
+.tienda{padding:40px 0 0}
+.banner{border-radius:18px;padding:40px;min-height:220px;color:#fff;transition:background .6s}.banner h2{margin-bottom:8px}.banner p{margin-bottom:18px}
+.circulos{display:flex;justify-content:center;flex-wrap:wrap;gap:26px;margin-top:30px}
+.circulos button{background:none;border:0;color:var(--ink);font:600 .95rem Barlow,sans-serif;cursor:pointer;width:110px}
+.circulos i{display:grid;place-items:center;width:90px;height:90px;margin:0 auto 8px;border-radius:50%;background:var(--card);font-style:normal;font-size:2.4rem;box-shadow:0 4px 14px #0002;transition:transform .25s}.circulos button:hover i{transform:scale(1.12)}
+.agenda{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px;align-items:start}.agenda select,.agenda input{flex:1;min-width:200px;margin:0;width:auto}
+@media(max-width:700px){header{position:relative}}
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px}.foto span{z-index:1}
 </style>
 </head>
 <body>
 <div id="barra"></div>
 <header><div class="w">
 <div class="logo">CONTECH <b>GROUP</b></div>
-<nav><a href="#productos">Productos</a><a href="#asesoria">Asesorías</a><a href="#sectores">Sectores</a><a href="#nosotros">Nosotros</a><a href="#cotizar">Cotizar (<span id="n">0</span>)</a></nav>
+<form class="busca" id="busca"><input id="bh" type="search" placeholder="¿Qué estás buscando?" aria-label="Buscar en la tienda"><button aria-label="Buscar">🔍</button></form>
+<nav><button id="bm" aria-expanded="false">☰ Categorías</button><a href="#productos">Productos</a><a href="#asesoria">Asesorías</a><a href="#sectores">Sectores</a><a href="#nosotros">Nosotros</a><a class="carro" href="#cotizar">🛒 Carrito (<span id="n">0</span>)</a></nav>
+<div id="menu" hidden></div>
 </div></header>
 
+<div class="ventajas"><span>📦 Pedidos para obra y mina</span><span>🤝 Asesoría técnica</span><span>🧾 Cotización para empresas</span></div>
 <div class="hero">
 <canvas id="obra" aria-hidden="true"></canvas>
+<video class="vid" src="video/portada.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.remove()"></video>
 <div class="w">
 <h1>Materiales que sostienen la mina y la obra</h1>
 <p>Suministro para minería, construcción e industria. Elige tus productos y pide tu cotización.</p>
@@ -132,8 +175,25 @@ button.flota{border:0;cursor:pointer}
 
 <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
 
+<section class="tienda"><div class="w">
+<div class="banner" id="banner"></div>
+<div class="circulos" id="circulos"></div>
+</div></section>
+
+<section class="sect"><div class="w">
+<h2>Compra para tu empresa sin complicaciones</h2>
+<div class="mosaico">
+<article><i>🧾</i><h3>Un pedido, varios rubros</h3><p>Junta acero, anclajes, tuberías y protección en una sola cotización.</p></article>
+<article><i>📦</i><h3>Compras por volumen</h3><p>Envíanos tus cantidades y pide condiciones para tu proyecto.</p></article>
+<article><i>🤝</i><h3>Asesoría antes de comprar</h3><p>Resuelve dudas de especificaciones para pedir lo correcto a la primera.</p></article>
+</div>
+<p style="text-align:center;margin-top:32px"><a class="btn" style="background:#10262b;color:#fff" href="#cotizar">Cotizar mi proyecto ahora</a></p>
+</div></section>
+
 <section id="productos"><div class="w">
-<h2>Catálogo de productos</h2>
+<h2>Tienda en línea</h2>
+<div class="barra"><input id="buscar" type="search" placeholder="Buscar producto" aria-label="Buscar producto" oninput="pintar()"><select id="orden" aria-label="Ordenar" onchange="pintar()"><option value="">Destacados</option><option value="1">Menor precio</option><option value="-1">Mayor precio</option></select></div>
+<p class="nota">Precios de demostración, no son precios de venta.</p>
 <div class="filtros" id="filtros"></div>
 <div class="grid" id="grid"></div>
 </div></section>
@@ -178,7 +238,8 @@ button.flota{border:0;cursor:pointer}
 </div></section>
 
 <section id="asesoria" class="noche"><div class="w">
-<h2>Asesorías y servicios técnicos</h2>
+<h2>Servicios y asesorías</h2>
+<form class="agenda" id="agenda"><select id="serv" aria-label="Servicio"><option>Asesoría en materiales</option><option>Metrado de obra</option><option>Sostenimiento en mina</option><option>Capacitación en uso de EPP</option><option>Visita técnica a obra</option></select><input type="date" id="fecha" aria-label="Fecha preferida" required><button class="btn">Solicitar asesoría</button></form>
 <div class="mosaico">
 <article><i>📐</i><h3>Selección de materiales</h3><p>Te ayudamos a elegir según el terreno, la carga y el uso.</p><button class="btn" data-s="selección de materiales">Pedir asesoría</button></article>
 <article><i>🧮</i><h3>Metrados y cantidades</h3><p>Estimamos lo que necesitas para evitar faltantes y sobrantes.</p><button class="btn" data-s="metrados y cantidades">Pedir asesoría</button></article>
@@ -205,12 +266,12 @@ button.flota{border:0;cursor:pointer}
 </div></div></section>
 
 <section id="cotizar"><div class="w cols">
-<div><h2>Tu cotización</h2><ul id="lista"></ul></div>
+<div><h2>Finaliza tu pedido</h2><p>Completa tus datos y revisa los productos antes de enviar.</p><button type="button" class="btn" onclick="carro(true)">Ver mi carrito</button></div>
 <form id="form">
 <input id="nombre" placeholder="Nombre" aria-label="Nombre" required>
 <input id="empresa" placeholder="Empresa o RUC" aria-label="Empresa o RUC">
 <textarea id="msg" rows="4" placeholder="Cantidades y lugar de entrega" aria-label="Detalle del pedido"></textarea>
-<button class="btn">Preparar mensaje</button>
+<button class="btn">Preparar pedido</button>
 <p id="aviso" role="status"></p>
 </form>
 </div></section>
@@ -224,6 +285,13 @@ button.flota{border:0;cursor:pointer}
 <button class="flota" id="bwa" aria-label="Abrir chat de WhatsApp">💬</button>
 <button class="flota iab" id="bia" aria-label="Abrir asistente virtual">🤖</button>
 <div class="chat" id="chat" role="dialog" aria-labelledby="ctit" hidden><div class="cab"><b id="ctit"></b><button id="cx" aria-label="Cerrar chat">✕</button></div><div class="msgs" id="msgs" aria-live="polite"></div><div class="ops" id="ops"></div></div>
+
+<div id="velo" hidden></div>
+<aside id="cajon" role="dialog" aria-label="Carrito de compras" inert>
+<div class="cab"><b>Mi carrito (<span id="cuantos">0</span>)</b><button id="cerrar" aria-label="Cerrar carrito">✕</button></div>
+<ul id="lista"></ul>
+<div class="pie"><p>IGV incluido (18%): <span id="igv">S/ 0.00</span></p><p class="suma">Total: <b id="tot">S/ 0.00</b></p><button class="btn" id="seguir">Continuar con el pedido</button><button id="volver">Seguir comprando</button></div>
+</aside>
 
 <footer>Contech Group S.A.C. · Materiales para minería, construcción e industria</footer>
 
@@ -241,18 +309,26 @@ const P=[
 ['Geomembranas y geotextiles','Minería','Impermeabilización de pozas y refuerzo de suelos.'],
 ['Alambres y clavos','Construcción','Lo necesario para encofrado y armado.'],
 ['Herramientas manuales','Construcción','Palas, picos, combas, barretas y carretillas.']];
-const $=id=>document.getElementById(id),sel=new Set();
+const $=id=>document.getElementById(id),sel=new Map();
 let cat='Todos';
 function boton(t,fn){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;return b}
 function pintar(){
 $('filtros').replaceChildren(...['Todos','Minería','Construcción','Seguridad'].map(c=>{const b=boton(c,()=>{cat=c;pintar();const g=$('grid');g.classList.remove('anim');void g.offsetWidth;g.classList.add('anim')});b.setAttribute('aria-pressed',c===cat);return b}));
-$('grid').replaceChildren(...P.filter(p=>cat==='Todos'||p[1]===cat).map(([n,,d])=>{const a=document.createElement('article');a.className='prod';a.innerHTML=`<h3>${n}</h3><p>${d}</p>`;a.append(boton(sel.has(n)?'Agregado ✓':'Agregar a cotización',()=>{sel.has(n)?sel.delete(n):sel.add(n);pintar()}));return a}));
-$('n').textContent=sel.size;
-$('lista').replaceChildren(...[...sel].map(n=>{const li=document.createElement('li');li.append(n,boton('Quitar',()=>{sel.delete(n);pintar()}));return li}));
-if(!sel.size)$('lista').innerHTML='<li>Agrega productos desde el catálogo.</li>';
+const PR={'Pernos de anclaje':[28,'unidad','🔩'],'Mallas electrosoldadas':[95,'plancha','🕸️'],'Barras y aceros de perforación':[420,'unidad','⛏️'],'Fierro corrugado':[42,'varilla','🏗️'],'Cemento y aditivos':[31,'bolsa','🧱'],'Equipos de protección':[120,'kit','⛑️'],'Señalización de obra':[35,'unidad','🚧'],'Tuberías y conexiones':[58,'tubo','🚰'],'Pernos helicoidales':[36,'unidad','🔩'],'Geomembranas y geotextiles':[18,'m²','🛡️'],'Alambres y clavos':[7,'kg','📎'],'Herramientas manuales':[65,'unidad','🛠️']};
+const S=v=>'S/ '+v.toFixed(2),pon=(n,q)=>{q>0?sel.set(n,Math.min(q,999)):sel.delete(n);pintar()};
+const q=$('buscar').value.toLowerCase(),orden=$('orden').value;
+const L=P.filter(p=>(cat==='Todos'||p[1]===cat)&&(p[0]+p[2]).toLowerCase().includes(q));
+if(orden)L.sort((a,b)=>(PR[a[0]][0]-PR[b[0]][0])*orden);
+$('grid').replaceChildren(...L.map(([n,c,d])=>{const[v,u,ic]=PR[n],a=document.createElement('article');a.className='prod';a.innerHTML=`<div class="foto">${ic}<img src="img/producto-${P.findIndex(x=>x[0]===n)+1}.jpg" alt="${n}" onerror="this.remove()"><span>${c}</span></div><h3>${n}</h3><p>${d}</p><strong>${S(v)} <small>/ ${u}</small></strong>`;const b=boton(sel.has(n)?`En el carrito (${sel.get(n)}) · +1`:'Añadir al carrito',()=>{pon(n,(sel.get(n)||0)+1);carro(true)});b.className='btn';a.append(b);return a}));
+if(!L.length)$('grid').textContent='No encontramos ese producto. Prueba con otra palabra.';
+let total=0,cant=0;
+$('lista').replaceChildren(...[...sel].map(([n,k])=>{const[v,u,ic]=PR[n];total+=v*k;cant+=k;const li=document.createElement('li');li.innerHTML=`<i>${ic}</i><div><b>${n}</b><small>${S(v)} / ${u}</small><div class="paso"></div></div><strong>${S(v*k)}</strong>`;const m=boton('−',()=>pon(n,k-1)),M=boton('+',()=>pon(n,k+1)),x=boton('Eliminar',()=>pon(n,0)),num=document.createElement('span');m.ariaLabel='Restar '+n;M.ariaLabel='Sumar '+n;num.textContent=k;x.className='quitar';li.querySelector('.paso').append(m,num,M,x);return li}));
+if(!sel.size)$('lista').innerHTML='<li>Tu carrito está vacío. Añade productos desde la tienda.</li>';
+$('n').textContent=cant;$('tot').textContent=S(total);
+if($('igv')){$('igv').textContent=S(total-total/1.18);$('cuantos').textContent=cant;$('seguir').disabled=!cant}
 }
 $('form').onsubmit=e=>{e.preventDefault();
-const t=`Hola, soy ${$('nombre').value} ${$('empresa').value}. Quiero cotizar: ${[...sel].join(', ')||'(por definir)'}. ${$('msg').value}`;
+const t=`Hola, soy ${$('nombre').value} ${$('empresa').value}. Quiero cotizar: ${[...sel].map(([n,k])=>k+' x '+n).join(', ')||'(por definir)'}. ${$('msg').value}`;
 const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.textContent='Enviar por WhatsApp';a.href='https://wa.me/?text='+encodeURIComponent(t);
 $('aviso').replaceChildren(a);};
 pintar();
@@ -332,6 +408,21 @@ function abrir(m){clearTimeout(espera);modo=m;const[tit,hola,Q]=C[m];$('chat').h
 $('ops').replaceChildren(...Object.keys(Q).map(q=>boton(q,()=>{clearTimeout(espera);$('msgs').querySelector('.esc')?.remove();burbuja(q,true);const e=burbuja('Escribiendo…');e.className='esc';espera=setTimeout(()=>{e.className='';e.textContent=Q[q];$('msgs').scrollTop=1e6},900)})));
 if(m==='wa'){const a=document.createElement('a');a.textContent='Abrir WhatsApp';a.href='https://wa.me/?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n';a.target='_blank';a.rel='noopener';$('ops').append(a)}}
 $('bwa').onclick=()=>abrir('wa');$('bia').onclick=()=>abrir('ia');$('cx').onclick=()=>$('chat').hidden=true;
+function carro(si){$('cajon').classList.toggle('abierto',si);$('cajon').inert=!si;$('velo').hidden=!si;if(si){$('chat').hidden=true;$('cerrar').focus()}}
+document.querySelector('.carro').onclick=e=>{e.preventDefault();carro(true)};
+$('cerrar').onclick=$('volver').onclick=$('velo').onclick=()=>carro(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')carro(false)});
+$('seguir').onclick=()=>{carro(false);$('cotizar').scrollIntoView();$('nombre').focus({preventScroll:true})};
+pintar();
+const ir=(c,t='')=>{cat=c;$('buscar').value=t;pintar();$('menu').hidden=true;$('bm').setAttribute('aria-expanded',false);$('productos').scrollIntoView()};
+$('busca').onsubmit=e=>{e.preventDefault();ir('Todos',$('bh').value)};
+$('bm').onclick=()=>{$('menu').hidden=!$('menu').hidden;$('bm').setAttribute('aria-expanded',!$('menu').hidden)};
+$('menu').append(...['Todos','Minería','Construcción','Seguridad'].map(c=>boton(c,()=>ir(c))));
+$('circulos').append(...[['🔩','Anclajes','perno'],['🧱','Cemento','cemento'],['🏗️','Fierro','fierro'],['🚰','Tuberías','tuber'],['⛑️','Protección','protecci'],['🛠️','Herramientas','herramientas']].map(([i,n,t])=>{const b=boton('',()=>ir('Todos',t));b.innerHTML=`<i>${i}</i>${n}`;return b}));
+const BN=[['Todo para tu obra','Acero, cemento y herramientas en un solo pedido.','#b85c2e','Construcción'],['Línea para minería','Anclajes, mallas y perforación para tu operación.','#17505a','Minería'],['Trabaja protegido','Equipos y señalización para tu personal.','#4a3b2f','Seguridad']];
+let ib=0;const banner=()=>{const[t,d,c,k]=BN[ib++%3];$('banner').style.background=c;$('banner').innerHTML=`<h2>${t}</h2><p>${d}</p>`;const b=boton('Comprar ahora',()=>ir(k));b.className='btn';$('banner').append(b)};
+banner();if(!quieto)setInterval(()=>{if(!$('banner').matches(':hover,:focus-within'))banner()},4500);
+$('agenda').onsubmit=e=>{e.preventDefault();$('msg').value='Solicito: '+$('serv').value+'. Fecha preferida: '+$('fecha').value+'.';$('cotizar').scrollIntoView();$('nombre').focus({preventScroll:true})};
 const bucle=ms=>{if(visible)cuadro(ms);requestAnimationFrame(bucle)};
 medir();addEventListener('resize',()=>{medir();if(quieto)cuadro(20000)});
 new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(cv);
